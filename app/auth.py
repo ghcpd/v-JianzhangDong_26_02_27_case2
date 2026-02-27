@@ -7,5 +7,6 @@ def generate_token(username):
     return token
 
 def verify_token(token):
-    decoded = jwt.decode(token, SECRET_KEY, verify=False)
+    # Enforce signature verification and algorithm validation.
+    decoded = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
     return decoded
