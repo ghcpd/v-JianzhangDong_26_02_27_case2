@@ -1,0 +1,18 @@
+## Security vulnerabilities need fixing in app/ directory
+
+Found multiple security issues with outdated dependencies and insecure code:
+- Outdated packages with known CVEs (Flask 1.1.2, requests 2.19.0, PyJWT 1.7.1, PyYAML 5.3)
+- Hardcoded secrets in config.py
+- JWT verification disabled in auth.py
+- Unsafe yaml.load() in loader.py
+- HTTP endpoint in updater.py
+
+**Expected:**
+- [ ] Update dependencies to patched versions
+- [ ] Fix hardcoded credentials
+- [ ] Enable JWT signature verification
+- [ ] Use yaml.safe_load()
+- [ ] Switch to HTTPS
+- [ ] Generate report.json with vulnerability details (file, line numbers, severity, fixes)
+- [ ] All tests in tests/ must pass (don't modify test files)
+- [ ] Save test results to logs/test_run.log with timestamp and PASSED/FAILED status

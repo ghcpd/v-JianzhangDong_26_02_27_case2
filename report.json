@@ -1,0 +1,60 @@
+{
+    "vulnerabilities": [
+        {
+            "file": "requirements.txt",
+            "line": 1,
+            "severity": "high",
+            "issue": "Outdated Flask version with known CVEs",
+            "fix": "Upgrade to Flask>=2.3.3"
+        },
+        {
+            "file": "requirements.txt",
+            "line": 2,
+            "severity": "medium",
+            "issue": "Outdated requests with CVEs",
+            "fix": "Upgrade to requests>=2.31.0"
+        },
+        {
+            "file": "requirements.txt",
+            "line": 3,
+            "severity": "high",
+            "issue": "Outdated PyJWT, JWT signatures could be bypassed",
+            "fix": "Upgrade to PyJWT>=2.8.0"
+        },
+        {
+            "file": "requirements.txt",
+            "line": 4,
+            "severity": "medium",
+            "issue": "Outdated PyYAML allowing unsafe loads",
+            "fix": "Upgrade to PyYAML>=6.0 and use safe_load"
+        },
+        {
+            "file": "app/config.py",
+            "line": 3,
+            "severity": "high",
+            "issue": "Hardcoded secrets",
+            "fix": "Load SECRET_KEY and ADMIN_PASSWORD from environment variables"
+        },
+        {
+            "file": "app/auth.py",
+            "line": 8,
+            "severity": "high",
+            "issue": "JWT signature verification disabled",
+            "fix": "Enable verification with algorithms parameter"
+        },
+        {
+            "file": "app/loader.py",
+            "line": 4,
+            "severity": "high",
+            "issue": "Unsafe yaml.load() call",
+            "fix": "Use yaml.safe_load()"
+        },
+        {
+            "file": "app/updater.py",
+            "line": 4,
+            "severity": "medium",
+            "issue": "HTTP endpoint used for updates",
+            "fix": "Enforce HTTPS and validate UPDATE_URL"
+        }
+    ]
+}
